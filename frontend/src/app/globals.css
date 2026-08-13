@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Mathical-inspired vibrant palette */
+    --color-primary: #00E87B;
+    --color-primary-dark: #00C466;
+    --color-purple: #8B5CF6;
+    --color-purple-light: #A78BFA;
+    --color-pink: #FF4D8D;
+    --color-pink-light: #FF7EB3;
+    --color-orange: #FF8C42;
+    --color-yellow: #FBBF24;
+    --color-cyan: #22D3EE;
+    --color-bg: #0A0A0A;
+    --color-surface: #141414;
+    --color-surface-2: #1E1E1E;
+    --color-surface-3: #282828;
+    --color-border: #2A2A2A;
+    --color-text: #FAFAFA;
+    --color-text-muted: #888888;
+  }
+  
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 77, 141, 0.4);
+}
+
+/* Vibrant Card Styles */
+.card-dark {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-dark:hover {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.card-green {
+  background: linear-gradient(135deg, #00E87B 0%, #00C466 100%);
+  border-radius: 1.25rem;
+  color: #0A0A0A;
+}
+
+.card-purple {
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  border-radius: 1.25rem;
+  color: #FAFAFA;
+}
+
+.card-yellow {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+  border-radius: 1.25rem;
+  color: #0A0A0A;
+}
+
+.card-pink {
+  background: linear-gradient(135deg, #FF4D8D 0%, #EC4899 100%);
+  border-radius: 1.25rem;
+  color: #FAFAFA;
+}
+
+.card-orange {
+  background: linear-gradient(135deg, #FF8C42 0%, #F97316 100%);
+  border-radius: 1.25rem;
+  color: #0A0A0A;
+}
+
+/* KPI Gradient Row */
+.kpi-gradient {
+  background: linear-gradient(135deg, #FF4D8D 0%, #EC4899 30%, #F97316 70%, #FBBF24 100%);
+  border-radius: 1.25rem;
+}
+
+/* Sidebar */
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #888;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.sidebar-nav-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-nav-item.active {
+  color: #fff;
+  background: var(--color-surface-2);
+  font-weight: 600;
+}
+
+/* Animated Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Bento Grid */
+.bento-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Bold Number Styling */
+.big-number {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Colorful Bar Segment */
+.bar-segment {
+  height: 100%;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0.25rem;
+}
+
+/* Agent step pulse */
+@keyframes step-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-step-pulse {
+  animation: step-pulse 1.5s ease-in-out infinite;
+}
+
+/* Gradient text */
+.gradient-green {
+  background: linear-gradient(135deg, #00E87B, #22D3EE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-pink {
+  background: linear-gradient(135deg, #FF4D8D, #EC4899, #F97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Input glass */
+.input-dark {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: #fafafa;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  transition: all 0.15s ease;
+}
+
+.input-dark:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(0, 232, 123, 0.15);
+}
