@@ -76,10 +76,10 @@ def build_knowledge_base():
     )
     print(f"✅ Successfully indexed {len(all_ids)} document chunks into ChromaDB at {CHROMA_DB_DIR}")
 
-def search_knowledge_base(query: str, top_k: int = 3) -> str:
+def search_knowledge_base(query: str, top_k: int = 2) -> str:
     """
     Tool function used by the Educator Agent to query the ChromaDB RAG knowledge base.
-    Returns the top matching text chunks.
+    Returns concise summaries of top matching text chunks to stay within Groq TPM limits.
     """
     collection = get_chroma_collection()
     results = collection.query(
@@ -91,8 +91,10 @@ def search_knowledge_base(query: str, top_k: int = 3) -> str:
     if not documents:
         return "No relevant tax or investment documents found in knowledge base."
     
-    formatted_results = "\n\n---\n\n".join(documents)
-    return f"Retrieved Knowledge Base Context for '{query}':\n\n{formatted_results}"
+    # Truncate each chunk to max 400 chars to fit within Groq 6000 TPM free tier limit
+    truncated_chunks = [doc[:400] + ("..." if len(doc) > 400 else "") for doc in documents]
+    formatted_results = "\n\n---\n\n".join(truncated_chunks)
+    return f"Retrieved Context for '{query}':\n\n{formatted_results}"
 
 if __name__ == "__main__":
     print("🚀 Initializing Knowledge Base Indexing...")
